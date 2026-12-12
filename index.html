@@ -1,1 +1,279 @@
-<!DOCTYPE html><meta charset="utf-8"><title>VeltroUp</title><meta http-equiv="refresh" content="0; url=support.html"><a href="support.html">VeltroUp Support</a>
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeltroUp</title>
+<meta name="description" content="VeltroUp: calorie balance tracker for iPhone. Reads Apple Health, shows your daily deficit or surplus, macros, weekly balance and weight trend.">
+<link rel="icon" href="a/icon.png">
+<link rel="apple-touch-icon" href="a/icon.png">
+<meta name="claude:search" content="Landing page for VeltroUp, an iPhone calorie balance tracker that reads Apple Health. Dark page with 3D tilted iPhone mockups showing real app screens and a screen-recorded demo video, feature sections, privacy notes and App Store and TestFlight buttons. Ukrainian and English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tektur:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#141417;--line:#26262c;--ink:#f4f3f7;--mut:#a3a1ad;--acc:#A785E8;--or:#FF9F6B;--gr:#5AD1A1;--bl:#5AC8FA;--pk:#FF6B8B;--ye:#FFD166}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tektur,-apple-system,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,68px);letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,48px)}
+h3{font-size:clamp(22px,2.4vw,28px)}
+p{margin:0}
+.mut{color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:16px;background:var(--acc);color:#111;font:600 17px Tektur,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.g{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #18181c}
+nav .w{display:flex;align-items:center;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+.logo img{width:38px;height:38px;border-radius:10px}
+.links{display:flex;gap:22px;margin-left:auto}
+.links a{text-decoration:none;color:var(--mut)}
+.links a:hover{color:var(--ink)}
+.lang{display:flex;background:var(--card);border-radius:12px;padding:3px;border:1px solid var(--line)}
+.lang button{background:none;border:0;color:var(--mut);font:600 14px Tektur,sans-serif;padding:8px 10px;min-width:44px;border-radius:9px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--acc);color:#111}
+nav .btn{min-height:42px;padding:8px 16px;font-size:15px}
+@media(max-width:860px){.links{display:none}.lang{margin-left:auto}}
+@media(max-width:480px){nav .btn{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:clamp(40px,6vw,80px) 0 clamp(40px,6vw,90px)}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:80vw;height:80vw;max-width:1100px;max-height:1100px;background:radial-gradient(closest-side,rgba(167,133,232,.28),transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;left:-20%;bottom:-30%;width:70vw;height:70vw;background:radial-gradient(closest-side,rgba(255,107,139,.14),transparent 70%);pointer-events:none}
+.hg{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.hg .t{display:grid;gap:22px}
+.pill{justify-self:start;display:inline-flex;gap:8px;align-items:center;padding:7px 14px;border-radius:99px;background:#17141f;border:1px solid #2c2640;color:#cdbdf3;font-size:14px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 10px var(--gr)}
+.hg .lead{font-size:19px;color:#cfcdd8;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.note{font-size:13px;color:#7f7d89}
+
+/* 3D stage */
+.stage{position:relative;height:clamp(520px,58vw,720px);perspective:1600px;display:grid;place-items:center}
+.rig{position:relative;width:min(300px,62vw);aspect-ratio:390/844;transform-style:preserve-3d;transform:rotateX(var(--rx,8deg)) rotateY(var(--ry,-18deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.rig .phone{position:absolute;inset:0}
+.rig .p1{transform:translate3d(-62%,4%,-180px) rotateY(18deg)}
+.rig .p3{transform:translate3d(62%,6%,-140px) rotateY(-10deg)}
+.rig .p2{transform:translateZ(60px)}
+.halo{position:absolute;width:min(560px,100%);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 200deg,var(--bl),var(--acc),var(--pk),var(--or),var(--ye),var(--bl));-webkit-mask:radial-gradient(closest-side,transparent 78%,#000 79%,#000 92%,transparent 93%);mask:radial-gradient(closest-side,transparent 78%,#000 79%,#000 92%,transparent 93%);opacity:.75;transform:rotateX(68deg) translateY(30%);}
+.chip{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:rgba(20,20,23,.88);border:1px solid var(--line);font-size:14px;box-shadow:0 20px 40px rgba(0,0,0,.5);animation:float 6s ease-in-out infinite}
+.chip b{font-size:20px}
+.chip.a{left:2%;top:16%}.chip.b{right:0;bottom:18%;animation-delay:-3s}
+.chip .d{width:10px;height:10px;border-radius:50%}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+/* phone */
+.phone{aspect-ratio:390/844;border-radius:15%/7%;padding:3.2%;background:linear-gradient(145deg,#4a4a52,#1b1b1f 40%,#2c2c32);box-shadow:0 0 0 1px #5a5a63,inset 0 0 0 2px #0b0b0d,0 40px 80px -20px rgba(0,0,0,.9),0 0 60px -10px rgba(167,133,232,.25)}
+.scr{position:relative;width:100%;height:100%;border-radius:12.5%/5.8%;overflow:hidden;background:#000}
+.scr img,.scr video{width:100%;height:100%;object-fit:cover}
+.scr::before{content:"";position:absolute;z-index:3;top:2.2%;left:50%;width:31%;height:3.6%;transform:translateX(-50%);border-radius:99px;background:#000}
+.sb{position:absolute;z-index:2;top:0;left:0;right:0;height:6.6%;padding:4.6% 8% 0 9%;background:linear-gradient(#000 75%,transparent);display:flex;justify-content:space-between;font:600 clamp(9px,1.1vw,14px) -apple-system,system-ui,sans-serif;color:#fff;pointer-events:none}
+.sb span:last-child{letter-spacing:2px}
+.scr::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.10),transparent 35%);pointer-events:none}
+
+/* facts */
+.facts{border-block:1px solid #18181c;background:#08080a}
+.facts .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:30px}
+.facts div{display:grid;gap:4px}
+.facts b{font-size:clamp(26px,3vw,38px);font-weight:800}
+.facts span{color:var(--mut);font-size:15px}
+@media(max-width:760px){.facts .w{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* features */
+.sec{padding-block:clamp(56px,8vw,110px)}
+.sh{display:grid;gap:14px;max-width:760px;margin-bottom:clamp(30px,5vw,60px)}
+.sh p{font-size:18px;color:var(--mut)}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,90px);align-items:center;padding-block:clamp(24px,4vw,50px)}
+.feat:nth-child(even) .fx{order:2}
+.feat .tx{display:grid;gap:16px}
+.feat .tx p{font-size:17px;color:#cfcdd8;max-width:32em}
+.feat ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.feat li{display:flex;gap:12px;align-items:baseline;color:#cfcdd8}
+.feat li::before{content:"";flex:none;width:9px;height:9px;border-radius:3px;background:var(--c,var(--acc));transform:translateY(-1px)}
+.fx{perspective:1300px;display:grid;place-items:center;position:relative;min-height:460px}
+.fx::before{content:"";position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,var(--glow,rgba(167,133,232,.25)),transparent)}
+.tilt{width:min(290px,70vw);transform-style:preserve-3d;transform:rotateY(var(--ry,-14deg)) rotateX(var(--rx,6deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.feat:nth-child(even) .tilt{--ry:14deg}
+.tag{display:inline-block;justify-self:start;padding:5px 12px;border-radius:10px;font-size:14px;font-weight:600;color:#111;background:var(--c,var(--acc))}
+@media(max-width:820px){.hg,.feat{grid-template-columns:minmax(0,1fr)}.feat:nth-child(even) .fx{order:0}.fx{min-height:0;padding-block:10px}}
+
+/* demo */
+.demo{background:linear-gradient(180deg,#000,#0d0a14 50%,#000)}
+.dg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,6vw,80px);align-items:center}
+.dg .fx{min-height:640px}
+.dg .tilt{width:min(330px,76vw)}
+.steps{display:grid;gap:14px;margin-top:26px}
+.steps div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.steps i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.ctrl{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+@media(max-width:820px){.dg{grid-template-columns:minmax(0,1fr)}.dg .fx{min-height:0}}
+
+/* privacy */
+.pv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pv div{padding:26px;border-radius:24px;background:var(--card);border:1px solid var(--line);display:grid;gap:10px;align-content:start}
+.pv svg{width:34px;height:34px}
+.pv p{color:var(--mut)}
+@media(max-width:820px){.pv{grid-template-columns:minmax(0,1fr)}}
+
+/* gallery */
+.gal{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 4px 30px;perspective:1200px}
+.gal figure{flex:0 0 auto;width:min(240px,62vw);margin:0;scroll-snap-align:center;display:grid;gap:12px}
+.gal .phone{transition:transform .4s}
+.gal figure:hover .phone{transform:rotateY(-10deg) translateY(-6px)}
+.gal figcaption{text-align:center;color:var(--mut);font-size:15px}
+.gnav{display:flex;gap:10px;justify-content:flex-end}
+.gnav button{width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+
+/* tips + final */
+.tips{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center;padding:clamp(26px,4vw,44px);border-radius:28px;background:#110e18;border:1px solid #2a2340}
+.tips .row{display:flex;gap:10px;flex-wrap:wrap}
+.tips .row span{padding:14px 20px;border-radius:16px;background:var(--acc);color:#111;font-weight:800;font-size:18px}
+@media(max-width:760px){.tips{grid-template-columns:minmax(0,1fr)}}
+.final{text-align:center;display:grid;justify-items:center;gap:22px;padding-block:clamp(60px,9vw,120px);position:relative;overflow:hidden}
+.final img{width:120px;height:120px;border-radius:28px;box-shadow:0 30px 80px rgba(167,133,232,.35);transform:perspective(600px) rotateX(14deg);animation:float 6s ease-in-out infinite}
+.final p{font-size:18px;color:var(--mut);max-width:34em}
+footer{border-top:1px solid #18181c;color:#76747f;font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;padding-block:28px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="w">
+ <a class="logo" href="#top"><img src="a/icon.png" alt="">VeltroUp</a>
+ <div class="links"><a href="#features" data-en="Features">Можливості</a><a href="#demo" data-en="Demo">Демо</a><a href="#privacy" data-en="Privacy">Приватність</a><a href="#screens" data-en="Screens">Екрани</a></div>
+ <div class="lang" role="group" aria-label="Language"><button id="lUk" aria-pressed="true">UA</button><button id="lEn" aria-pressed="false">EN</button></div>
+ <a class="btn" href="https://apps.apple.com/app/id6846497032" data-en="App Store">App Store</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="w hg">
+ <div class="t">
+  <span class="pill"><i></i><span data-en="For iPhone · Apple Health">Для iPhone · Apple Health</span></span>
+  <h1 data-en="Your calorie balance, at a glance">Твій баланс калорій одним поглядом</h1>
+  <p class="lead" data-en="VeltroUp reads what you ate and burned from Apple Health and shows the day’s deficit or surplus as one clear number, with macros, 7-day bars, weight trend and a 14-week streak map.">VeltroUp бере з Apple Health, скільки ти з’їв і скільки спалив, і показує дефіцит чи профіцит дня одним числом. Плюс макроси, баланс за 7 днів, тренд ваги і карта постійності за 14 тижнів.</p>
+  <div class="cta">
+   <a class="btn" href="https://apps.apple.com/app/id6846497032"><span data-en="Download on the App Store">Завантажити в App Store</span></a>
+   <a class="btn g" href="https://testflight.apple.com/join/uzG1jm6v"><span data-en="Join the TestFlight beta">Бета в TestFlight</span></a>
+   <a class="btn g" href="#demo" data-en="Watch the demo">Дивитись демо</a>
+  </div>
+  <p class="note" data-en="iPhone · no account needed">iPhone · без реєстрації</p>
+ </div>
+ <div class="stage" id="stage">
+  <div class="rig" id="rig">
+   <div class="phone p1"><div class="scr"><div class="sb"><span>9:41</span><span>•••</span></div><img src="a/home3-uk.webp" data-img="home3" alt="Weight trend and consistency screen"></div></div>
+   <div class="phone p3"><div class="scr"><div class="sb"><span>9:41</span><span>•••</span></div><img src="a/day-uk.webp" data-img="day" alt="Day details sheet"></div></div>
+   <div class="phone p2"><div class="scr"><div class="sb"><span>9:41</span><span>•••</span></div><video id="hv" src="a/demo-uk.mp4" poster="a/home-uk.webp" muted loop playsinline autoplay aria-label="App demo"></video></div></div>
+  </div>
+  <div class="chip a"><span class="d" style="background:var(--gr)"></span><div><b>−310</b><br><span class="mut" data-en="deficit, kcal">дефіцит, ккал</span></div></div>
+  <div class="chip b"><span class="d" style="background:var(--pk)"></span><div><b>128 г</b><br><span class="mut" data-en="protein today">білка сьогодні</span></div></div>
+ </div>
+</div></header>
+
+<section class="facts"><div class="w">
+ <div><b>Apple Health</b><span data-en="read-only sync">лише читання</span></div>
+ <div><b>0</b><span data-en="accounts or logins">акаунтів і логінів</span></div>
+ <div><b>8</b><span data-en="languages">мов інтерфейсу</span></div>
+ <div><b>100%</b><span data-en="data stays on your iPhone">даних лишається на iPhone</span></div>
+</div></section>
+
+<section class="sec" id="features"><div class="w">
+ <div class="sh"><h2 data-en="Everything on one screen">Усе на одному екрані</h2><p data-en="The home screen is a stack of blocks. Reorder them, hide the ones you don’t need, pick an accent colour.">Головний екран складається з блоків. Міняй їх місцями, ховай зайві, обирай акцентний колір.</p></div>
+ <div id="feats"></div>
+</div></section>
+
+<section class="sec demo" id="demo"><div class="w dg">
+ <div class="fx" style="--glow:rgba(90,200,250,.22)"><div class="tilt" id="dt"><div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>•••</span></div><video id="dv" src="a/demo-uk.mp4" poster="a/home-uk.webp" muted loop playsinline autoplay aria-label="App demo video"></video></div></div></div></div>
+ <div>
+  <div class="sh" style="margin-bottom:0"><span class="tag" style="--c:var(--bl)" data-en="Live demo">Живе демо</span><h2 data-en="18 seconds inside the app">18 секунд усередині застосунку</h2><p data-en="A real recording of the app’s own interface, filled with the built-in test data.">Справжній запис інтерфейсу застосунку, заповненого вбудованими тестовими даними.</p></div>
+  <div class="steps">
+   <div style="--c:var(--acc)"><i></i><span data-en="Rings and macros animate in">З’являються кільця і макроси</span></div>
+   <div style="--c:var(--or)"><i></i><span data-en="Scroll: weekly balance, weight trend">Прокрутка: баланс тижня, тренд ваги</span></div>
+   <div style="--c:var(--gr)"><i></i><span data-en="Tap a dot to open that day">Тап по точці відкриває день</span></div>
+   <div style="--c:var(--pk)"><i></i><span data-en="Settings: switch the accent colour">Налаштування: зміна акцентного кольору</span></div>
+  </div>
+  <div class="ctrl"><button class="btn g" id="pp" data-en="Pause">Пауза</button></div>
+ </div>
+</div></section>
+
+<section class="sec" id="privacy"><div class="w">
+ <div class="sh"><h2 data-en="Private by design">Приватність за замовчуванням</h2><p data-en="No sign-up, no servers holding your diary.">Без реєстрації і без серверів, де лежить твій щоденник.</p></div>
+ <div class="pv">
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="#FF6B8B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg><h3 data-en="Reads Health, never writes">Читає Health, нічого не пише</h3><p data-en="Active and resting energy, food energy, protein, fat, carbs, fiber, weight and workouts. Read-only.">Активна і спокійна енергія, спожиті калорії, білки, жири, вуглеводи, клітковина, вага і тренування. Тільки читання.</p></div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="#5AC8FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><h3 data-en="Stays on the device">Лишається на пристрої</h3><p data-en="Everything is stored locally on your iPhone. No account, no login.">Усе зберігається локально на iPhone. Ні акаунта, ні входу.</p></div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="#5AD1A1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4M5 19h14"/></svg><h3 data-en="Your backup, your way">Резервна копія по-твоєму</h3><p data-en="Export copies all data as text, for example into Notes. Import reads it back.">Експорт копіює всі дані текстом, наприклад у Нотатки. Імпорт повертає їх назад.</p></div>
+ </div>
+</div></section>
+
+<section class="sec" id="screens" style="padding-top:0"><div class="w">
+ <div class="sh" style="margin-bottom:10px"><h2 data-en="Screens">Екрани</h2><p data-en="Dark and light theme. Screens show the app’s built-in test data.">Темна і світла тема. На екранах вбудовані тестові дані застосунку.</p></div>
+ <div class="gnav"><button id="gp" aria-label="Previous">‹</button><button id="gn" aria-label="Next">›</button></div>
+ <div class="gal" id="gal" tabindex="0"></div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="w">
+ <div class="tips">
+  <div style="display:grid;gap:12px"><h2 data-en="Like it? Leave a tip">Подобається? Залиш чайові</h2><p class="mut" data-en="One-time, optional tips inside the app help keep it growing.">Одноразові чайові в застосунку за бажанням допомагають його розвивати.</p></div>
+  <div class="row"><span>$1.99</span><span>$4.99</span><span>$9.99</span></div>
+ </div>
+</div></section>
+
+<section class="final"><div class="w" style="display:grid;justify-items:center;gap:22px">
+ <img src="a/icon.png" alt="VeltroUp icon">
+ <h2 data-en="Get VeltroUp">Завантаж VeltroUp</h2>
+ <p data-en="Available for iPhone. Want new features first? Join the TestFlight beta.">Доступно для iPhone. Хочеш нові функції першим? Долучайся до бети в TestFlight.</p>
+ <div class="cta" style="justify-content:center"><a class="btn" href="https://apps.apple.com/app/id6846497032" data-en="Download on the App Store">Завантажити в App Store</a><a class="btn g" href="https://testflight.apple.com/join/uzG1jm6v" data-en="TestFlight beta">Бета в TestFlight</a></div>
+</div></section>
+
+<footer><div class="w"><span>© 2026 VeltroUp · Anton Voloshko</span><span style="display:flex;gap:20px"><a href="privacy.html" data-en="Privacy policy">Політика конфіденційності</a><a href="support.html" data-en="Support">Підтримка</a></span><span data-en="Apple Health and TestFlight are trademarks of Apple Inc.">Apple Health і TestFlight є торговими марками Apple Inc.</span></div></footer>
+
+<script>
+{
+const F=[
+ {c:'var(--acc)',g:'rgba(167,133,232,.28)',img:'home',tag:['Сьогодні','Today'],h:['Спожито і витрачено','Eaten and burned'],p:['Два кільця показують з’їдене і спалене. Кільце «Спожито» поділене на білки, жири і вуглеводи, клітковина теж поруч.','Two rings show what you ate and burned. The eaten ring is split into protein, fat and carbs, with fiber alongside.'],l:[['Дефіцит чи профіцит одним великим числом','Deficit or surplus as one big number'],['Білки, жири, вуглеводи, клітковина в грамах','Protein, fat, carbs and fiber in grams'],['Стовпчики балансу за 7 днів навколо коридору цілі','7-day balance bars around your target corridor']]},
+ {c:'var(--or)',g:'rgba(255,159,107,.22)',img:'home2',tag:['Тиждень','Week'],h:['Підсумок тижня','Weekly summary'],p:['Середній баланс на день, порівняння з минулим тижнем, скільки з’їдено і спалено та скільки днів було тренування.','Average balance per day, the change from last week, what you ate and burned, and how many days you trained.'],l:[['Режими: схуднення, підтримка, набір','Modes: cut, maintain, bulk'],['Скільки днів ти потрапив у коридор','How many days you hit the corridor']]},
+ {c:'var(--gr)',g:'rgba(90,209,161,.22)',img:'home3',tag:['Прогрес','Progress'],h:['Вага і постійність','Weight and consistency'],p:['Записуй вагу і дивись згладжений тренд. Карта з точок за 14 тижнів показує дні з тренуваннями.','Log your weight and see a smoothed trend. A 14-week dot map shows your workout days.'],l:[['Зміна ваги за 7 днів','Weight change over 7 days'],['Днів із тренуванням за 14 тижнів','Workout days in 14 weeks']]},
+ {c:'var(--bl)',g:'rgba(90,200,250,.22)',img:'day',tag:['Деталі','Details'],h:['Будь-який день у деталях','Any day in detail'],p:['Тапни по точці, і відкриється картка дня: калорії, баланс, макроси і чи було тренування.','Tap a dot to open the day card: calories, balance, macros and whether you trained.'],l:[['Історія за 98 днів','98 days of history'],['Дані з Apple Health автоматично','Data from Apple Health automatically']]},
+ {c:'var(--pk)',g:'rgba(255,107,139,.2)',img:'settings',tag:['Під себе','Yours'],h:['Налаштуй під себе','Make it yours'],p:['П’ять акцентних кольорів, темна або світла тема, 8 мов. Блоки головного екрана перетягуються і ховаються.','Five accent colours, dark or light theme, 8 languages. Home blocks can be dragged and hidden.'],l:[['Українська, English, Polski, Deutsch та інші','Ukrainian, English, Polish, German and more'],['Запасний базовий обмін, якщо Health не має даних','Fallback resting energy if Health has no data']]}
+];
+const G=[['home','Головна','Home'],['home2','Тиждень','Week'],['home3','Вага і постійність','Weight and consistency'],['day','Картка дня','Day card'],['settings','Налаштування','Settings'],['home-light','Світла тема','Light theme'],['tips','Чайові','Tips']];
+const ph=s=>`<div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>•••</span></div>${s}</div></div>`;
+let L=0;
+const src=(n)=>n==='home-light'||n==='tips'?`a/${n}.webp`:`a/${n}-${L?'en':'uk'}.webp`;
+function render(){
+ document.getElementById('feats').innerHTML=F.map(f=>`<div class="feat" style="--c:${f.c}"><div class="fx" style="--glow:${f.g}"><div class="tilt">${ph(`<img src="${src(f.img)}" alt="${f.h[1]}">`)}</div></div><div class="tx"><span class="tag">${f.tag[L]}</span><h3>${f.h[L]}</h3><p>${f.p[L]}</p><ul>${f.l.map(x=>`<li>${x[L]}</li>`).join('')}</ul></div></div>`).join('');
+ document.getElementById('gal').innerHTML=G.map(g=>`<figure>${ph(`<img src="${src(g[0])}" alt="${g[2]}">`)}<figcaption>${g[1+L]}</figcaption></figure>`).join('');
+ bindTilt();
+}
+const T=document.querySelectorAll('[data-en]');T.forEach(e=>e.dataset.uk=e.innerHTML);
+function setLang(l){L=l;document.documentElement.lang=l?'en':'uk';T.forEach(e=>e.innerHTML=l?e.dataset.en:e.dataset.uk);
+ document.getElementById('lUk').setAttribute('aria-pressed',!l);document.getElementById('lEn').setAttribute('aria-pressed',!!l);
+ document.querySelectorAll('[data-img]').forEach(i=>i.src=src(i.dataset.img));
+ ['hv','dv'].forEach(id=>{const v=document.getElementById(id);v.poster=src('home');v.src=`a/demo-${l?'en':'uk'}.mp4`;v.play().catch(()=>{})});
+ render();try{localStorage.setItem('vu-lang',l)}catch(e){}}
+document.getElementById('lUk').onclick=()=>setLang(0);document.getElementById('lEn').onclick=()=>setLang(1);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function bindTilt(){if(RM)return;document.querySelectorAll('.fx').forEach(fx=>{const t=fx.querySelector('.tilt');if(!t)return;
+ fx.onpointermove=e=>{const r=fx.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.setProperty('--ry',(x*30)+'deg');t.style.setProperty('--rx',(-y*20)+'deg')};
+ fx.onpointerleave=()=>{t.style.removeProperty('--ry');t.style.removeProperty('--rx')}})}
+const st=document.getElementById('stage'),rig=document.getElementById('rig');
+if(!RM){st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;rig.style.setProperty('--ry',(-18+x*36)+'deg');rig.style.setProperty('--rx',(8-y*16)+'deg')});
+ st.addEventListener('pointerleave',()=>{rig.style.removeProperty('--ry');rig.style.removeProperty('--rx')})}
+const dv=document.getElementById('dv'),pp=document.getElementById('pp');
+pp.onclick=()=>{if(dv.paused){dv.play().catch(()=>{});pp.textContent=L?'Pause':'Пауза'}else{dv.pause();pp.textContent=L?'Play':'Грати'}};
+const gal=document.getElementById('gal'),step=d=>gal.scrollBy({left:d*gal.clientWidth*.7,behavior:RM?'auto':'smooth'});
+document.getElementById('gp').onclick=()=>step(-1);document.getElementById('gn').onclick=()=>step(1);
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+let saved=0;try{saved=+localStorage.getItem('vu-lang')||0}catch(e){}
+if(saved)setLang(1);else render();
+}
+</script>
+</body>
+</html>
