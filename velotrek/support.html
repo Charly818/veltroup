@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#0A0B0D;--card:#15171B;--line:#24272e;--ink:#F4F5F7;--mut:#8B90A0;--acc:#C6FF3D}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:28px;flex-wrap:wrap}
+header img{width:52px;height:52px;border-radius:12px}
+.brand{font-weight:800;font-size:24px}
+nav{margin-left:auto;display:flex;gap:8px}
+nav button{font:600 14px inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+nav button.on{background:var(--acc);border-color:var(--acc);color:#000}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+h1{font-size:28px;line-height:1.2;margin:0 0 18px}h2{font-size:17px;color:var(--acc);margin:22px 0 4px}
+p{margin:0 0 10px}.mut{color:var(--mut);font-size:14px}a{color:var(--acc)}
+[data-l]{display:none}html[lang=uk] [data-l=uk],html[lang=en] [data-l=en]{display:block}
+footer{margin-top:24px;text-align:center}
+</style><title>Velotrek – Support</title></head><body><div class="w">
+<header><img src="icon.png" alt=""><div class="brand">Velotrek</div><nav>
+<button data-b="uk" onclick="setL('uk')">UA</button><button data-b="en" onclick="setL('en')">EN</button></nav></header>
+<main class="card"><div data-l="uk"><h1>Підтримка</h1>
+<p>Питання, помилка чи ідея? Пишіть: <a href="mailto:antonvoloshko260@gmail.com">antonvoloshko260@gmail.com</a>. Зазвичай відповідаємо протягом 1–2 днів.</p>
+<h2>Поїздка обривається, коли екран заблоковано</h2><p>Дайте застосунку доступ до геолокації «Завжди»: «Параметри» → Velotrek → «Геолокація» → «Завжди», і ввімкніть «Точна геопозиція».</p>
+<h2>Неточна дистанція</h2><p>Під високими будинками чи в тунелях GPS гірший. Зачекайте кілька секунд на відкритому місці перед стартом, поки точність GPS у верхній плашці не стане меншою за ±15 м.</p>
+<h2>Live Activity не з'являється</h2><p>Перевірте перемикач «Live Activity» в налаштуваннях застосунку та «Параметри» → Velotrek → «Активності наживо».</p>
+<h2>Підписка без реклами</h2><p>Підписка лише прибирає рекламу. Якщо після перевстановлення реклама повернулась, натисніть «Відновити покупки». Скасувати підписку: «Параметри» → ваше ім'я → «Підписки». Питання оплати: <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+<h2>Як видалити дані</h2><p>Усі поїздки зберігаються лише на iPhone. Видаліть застосунок, і вони зникнуть.</p>
+<p class="mut"><a href="privacy.html">Політика конфіденційності</a></p></div><div data-l="en"><h1>Support</h1>
+<p>Question, bug or idea? Email us: <a href="mailto:antonvoloshko260@gmail.com">antonvoloshko260@gmail.com</a>. We usually reply within 1–2 days.</p>
+<h2>Ride stops when the screen is locked</h2><p>Allow location access "Always": Settings → Velotrek → Location → Always, and turn on Precise Location.</p>
+<h2>Distance looks wrong</h2><p>GPS is weaker near tall buildings and in tunnels. Wait a few seconds in the open before starting, until GPS accuracy in the top bar is below ±15 m.</p>
+<h2>Live Activity doesn't appear</h2><p>Check the Live Activity switch in the app settings and Settings → Velotrek → Live Activities.</p>
+<h2>Ad-free subscription</h2><p>The subscription only removes ads. If ads return after reinstalling, tap Restore Purchases. To cancel: Settings → your name → Subscriptions. Payment questions: <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+<h2>Deleting your data</h2><p>All rides are stored only on your iPhone. Delete the app to remove them.</p>
+<p class="mut"><a href="privacy.html">Privacy Policy</a></p></div></main>
+<footer class="mut">© 2026 Velotrek</footer></div><script>
+function setL(l){document.documentElement.lang=l;try{localStorage.l=l}catch(e){}
+document.querySelectorAll('[data-b]').forEach(b=>b.classList.toggle('on',b.dataset.b==l))}
+var q=new URLSearchParams(location.search).get('lang'),s=null;try{s=localStorage.l}catch(e){}
+setL(q||s||((navigator.language||'').slice(0,2)=='uk'?'uk':'en'));
+</script></body></html>
