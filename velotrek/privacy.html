@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#0A0B0D;--card:#15171B;--line:#24272e;--ink:#F4F5F7;--mut:#8B90A0;--acc:#C6FF3D}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:28px;flex-wrap:wrap}
+header img{width:52px;height:52px;border-radius:12px}
+.brand{font-weight:800;font-size:24px}
+nav{margin-left:auto;display:flex;gap:8px}
+nav button{font:600 14px inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+nav button.on{background:var(--acc);border-color:var(--acc);color:#000}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+h1{font-size:28px;line-height:1.2;margin:0 0 18px}h2{font-size:17px;color:var(--acc);margin:22px 0 4px}
+p{margin:0 0 10px}.mut{color:var(--mut);font-size:14px}a{color:var(--acc)}
+[data-l]{display:none}html[lang=uk] [data-l=uk],html[lang=en] [data-l=en]{display:block}
+footer{margin-top:24px;text-align:center}
+</style><title>Velotrek – Privacy Policy</title></head><body><div class="w">
+<header><img src="icon.png" alt=""><div class="brand">Velotrek</div><nav>
+<button data-b="uk" onclick="setL('uk')">UA</button><button data-b="en" onclick="setL('en')">EN</button></nav></header>
+<main class="card"><div data-l="uk"><h1>Політика конфіденційності</h1>
+<p>Velotrek записує ваші велопоїздки. Маршрути й статистика зберігаються лише на вашому iPhone, у нас немає серверів для цих даних.</p>
+<h2>Геолокація</h2><p>З вашого дозволу застосунок використовує GPS, щоб записувати маршрут, швидкість і дистанцію, зокрема у фоні під час активної поїздки. Дані про місцезнаходження не передаються нам і не передаються рекламним мережам.</p>
+<h2>Де зберігаються дані</h2><p>Поїздки й налаштування зберігаються локально на пристрої. Експорт GPX відбувається лише тоді, коли ви самі натискаєте «Поділитися».</p>
+<h2>Реклама</h2><p>Безкоштовна версія показує рекламу Google AdMob. Google може збирати ідентифікатори пристрою, IP-адресу та дані про взаємодію з рекламою відповідно до <a href="https://policies.google.com/privacy">Політики конфіденційності Google</a>. Персоналізована реклама показується лише якщо ви дозволите відстеження у запиті Apple (App Tracking Transparency), інакше реклама неперсоналізована. Дозвіл можна змінити в «Параметри» → «Конфіденційність і безпека» → «Відстеження».</p>
+<h2>Підписка без реклами</h2><p>Щомісячна або щорічна підписка лише прибирає рекламу. Оплату обробляє Apple через App Store, ми не отримуємо платіжних даних. Підписка продовжується автоматично, поки ви не скасуєте її в налаштуваннях Apple ID щонайменше за 24 години до кінця періоду.</p>
+<h2>Видалення даних</h2><p>Видаліть застосунок, і всі його дані зникнуть з пристрою.</p>
+<h2>Діти</h2><p>Застосунок не призначений для дітей до 13 років.</p>
+<h2>Контакти</h2><p><a href="mailto:antonvoloshko260@gmail.com">antonvoloshko260@gmail.com</a></p>
+<p class="mut">Дата набрання чинності: 12 грудня 2026 року.</p></div><div data-l="en"><h1>Privacy Policy</h1>
+<p>Velotrek records your bike rides. Routes and statistics are stored only on your iPhone; we have no servers for this data.</p>
+<h2>Location</h2><p>With your permission the app uses GPS to record route, speed and distance, including in the background during an active ride. Location data is never sent to us or to ad networks.</p>
+<h2>Where data is stored</h2><p>Rides and settings are stored locally on your device. GPX export happens only when you tap Share.</p>
+<h2>Advertising</h2><p>The free version shows ads from Google AdMob. Google may collect device identifiers, IP address and ad interaction data as described in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. Personalized ads are shown only if you allow tracking in Apple's App Tracking Transparency prompt; otherwise ads are non-personalized. You can change this in Settings → Privacy &amp; Security → Tracking.</p>
+<h2>Ad-free subscription</h2><p>The monthly or yearly subscription only removes ads. Payment is processed by Apple through the App Store; we do not receive payment information. It renews automatically unless cancelled in your Apple ID settings at least 24 hours before the end of the period.</p>
+<h2>Deleting data</h2><p>Delete the app to remove all of its data from your device.</p>
+<h2>Children</h2><p>The app is not directed at children under 13.</p>
+<h2>Contact</h2><p><a href="mailto:antonvoloshko260@gmail.com">antonvoloshko260@gmail.com</a></p>
+<p class="mut">Effective date: December 12, 2026.</p></div></main>
+<footer class="mut">© 2026 Velotrek</footer></div><script>
+function setL(l){document.documentElement.lang=l;try{localStorage.l=l}catch(e){}
+document.querySelectorAll('[data-b]').forEach(b=>b.classList.toggle('on',b.dataset.b==l))}
+var q=new URLSearchParams(location.search).get('lang'),s=null;try{s=localStorage.l}catch(e){}
+setL(q||s||((navigator.language||'').slice(0,2)=='uk'?'uk':'en'));
+</script></body></html>
